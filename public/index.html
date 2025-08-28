@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #181818; color: #fff; }
+    header { padding: 2rem; text-align: center; background: #222; }
+    main { display: flex; flex-direction: column; align-items: center; }
+    #three-canvas { width: 80vw; height: 60vh; display: block; margin: 2rem auto; background: #111; }
+    section { max-width: 800px; margin: 2rem auto; padding: 1rem; background: #222; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+    <p>Welcome to my interactive 3D portfolio!</p>
+  </header>
+  <main>
+    <canvas id="three-canvas"></canvas>
+    <section>
+      <h2>About Me</h2>
+      <p>This is a placeholder. Add your bio and portfolio details here.</p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+  <script src="js/three-demo.js"></script>
+</body>
+</html>
