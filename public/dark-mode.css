@@ -1,0 +1,24 @@
+/* Dark mode styles for portfolio site */
+body {
+  background: #181818;
+  color: #f7f7f7;
+  transition: background 0.35s, color 0.35s;
+}
+  background: #232323;
+  color: #f7f7f7;
+  transition: background 0.35s, color 0.35s;
+}
+#three-canvas {
+  background: #181818;
+  transition: background 0.35s;
+}
+  color: #f7f7f7;
+  background: #232323;
+  border: 1px solid #444;
+  transition: background 0.35s, color 0.35s;
+}
+
+body.theme-fade {
+  transition: none !important;
+}
+}

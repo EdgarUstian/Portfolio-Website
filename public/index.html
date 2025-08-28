@@ -3,28 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <style>
-    body { margin: 0; font-family: Arial, sans-serif; background: #181818; color: #fff; }
-    header { padding: 2rem; text-align: center; background: #222; }
-    main { display: flex; flex-direction: column; align-items: center; }
-    #three-canvas { width: 80vw; height: 60vh; display: block; margin: 2rem auto; background: #111; }
-    section { max-width: 800px; margin: 2rem auto; padding: 1rem; background: #222; border-radius: 8px; }
-  </style>
+  <title>Edgar Ustian</title>
+  <link rel="stylesheet" href="style.css">
+  <link id="theme-style" rel="stylesheet" href="dark-mode.css">
 </head>
 <body>
   <header>
-    <h1>My Portfolio</h1>
-    <p>Welcome to my interactive 3D portfolio!</p>
+    <div class="main-heading">Edgar Ustian</div>
+    <div class="personal-info">
+      <span><img src="icons/email.svg" alt="email icon"/>edgar.ustian@gmail.com</span>
+      <a href="https://github.com/EdgarUstian" target="_blank"><img src="icons/github.svg" alt="github icon"/>github.com/EdgarUstian</a>
+    </div>
   </header>
   <main>
     <canvas id="three-canvas"></canvas>
-    <section>
-      <h2>About Me</h2>
-      <p>This is a placeholder. Add your bio and portfolio details here.</p>
-    </section>
+    <!-- TEMP: Sphere size sliders for testing -->
+    <div id="sphere-sliders" style="margin: 24px 0 0 0; display: flex; flex-direction: column; gap: 8px; max-width: 400px;">
+  <label>Outer Sphere Radius: <input type="range" id="outer-radius-slider" min="1" max="3" step="0.005"> <span id="outer-radius-value"></span></label>
+  <label>Inner Sphere Size (% of Outer): <input type="range" id="inner-radius-slider" min="0" max="1.0" step="0.01"> <span id="inner-radius-value"></span></label>
+    </div>
+      <!-- Debug toggles -->
+      <div id="debug-toggles" style="margin: 16px 0 0 0; display: flex; gap: 12px;">
+        <button id="toggle-sphere-visibility">Toggle Sphere Visibility</button>
+        <button id="toggle-line-debug">Toggle Line Debug</button>
+      </div>
+      <button id="toggle-theme" style="position: fixed; top: 18px; right: 24px; z-index: 1000; padding: 8px 18px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: background 0.3s, color 0.3s;">Switch to Light Mode</button>
+    <div class="github-projects">
+      <h2>My Projects</h2>
+      <div class="project-list">
+        <!-- Example project card, replace/add dynamically later -->
+        <div class="project-card">
+          <img src="icons/github.svg" alt="Project Icon"/>
+          <div>
+            <div class="project-title">Project Title</div>
+            <div class="project-desc">Short description of the project goes here.</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
-  <script src="js/three-demo.js"></script>
+  <script src="js/skills-sphere.js"></script>
+  <script>
+    // Theme toggle logic with smooth transition and canvas update
+    const themeLink = document.getElementById('theme-style');
+    const themeBtn = document.getElementById('toggle-theme');
+    const body = document.body;
+    function setTheme(mode) {
+      body.classList.add('theme-fade');
+      if (mode === 'light') {
+        themeLink.href = 'light-mode.css';
+        themeBtn.textContent = 'Switch to Dark Mode';
+        localStorage.setItem('theme', 'light');
+        window.setThreeBg && window.setThreeBg('#eaeaea');
+      } else {
+        themeLink.href = 'dark-mode.css';
+        themeBtn.textContent = 'Switch to Light Mode';
+        localStorage.setItem('theme', 'dark');
+        window.setThreeBg && window.setThreeBg('#181818');
+      }
+      setTimeout(() => body.classList.remove('theme-fade'), 350);
+    }
+    // On load, set theme from localStorage
+    const savedTheme = localStorage.getItem('theme');
+    setTheme(savedTheme === 'light' ? 'light' : 'dark');
+    themeBtn.addEventListener('click', () => {
+      setTheme(themeLink.href.includes('dark') ? 'light' : 'dark');
+    });
+  </script>
 </body>
 </html>

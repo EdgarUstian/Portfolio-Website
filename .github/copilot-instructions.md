@@ -1,4 +1,11 @@
-- [ ] Clarify Project Requirements
+~~Clarify Project Requirements~~
+**Project Requirements:**
+- Portfolio website to display other projects (to be added later)
+- The portfolio site itself is a showcase project
+- Sleek, modern, minimal design
+- Clean 3D visuals (details to be discussed)
+
+
 - [ ] Scaffold the Project
 - [ ] Customize the Project
 - [ ] Install Required Extensions

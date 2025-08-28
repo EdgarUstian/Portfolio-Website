@@ -1,0 +1,31 @@
+/* Light mode: personal info text black */
+.personal-info a, .personal-info span {
+  color: #000 !important;
+}
+/* Light mode for project cards */
+.github-projects .project-card {
+  background: #f5f5fa !important;
+  color: #181818;
+}
+/* Light mode styles for portfolio site */
+body {
+  background: #f7f7f7;
+  color: #181818;
+  transition: background 0.35s, color 0.35s;
+}
+header, .main-heading, .github-projects, #sphere-sliders, #debug-toggles {
+  background: #fff !important;
+  color: #000 !important;
+  transition: background 0.35s, color 0.35s;
+}
+#three-canvas {
+  background: #eaeaea;
+  transition: background 0.35s;
+}
+
+
+
+body.theme-fade {
+  transition: none !important;
+}
+

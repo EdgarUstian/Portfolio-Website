@@ -1,35 +1,31 @@
-// Basic Three.js scene demo for portfolio
+// Interactive invisible sphere with icons evenly spaced (Python, Java, C++)
 const canvas = document.getElementById('three-canvas');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x181818);
 
-const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
-camera.position.z = 5;
-
-const geometry = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
-const material = new THREE.MeshStandardMaterial({ color: 0x00ffcc, metalness: 0.7, roughness: 0.2 });
-const torusKnot = new THREE.Mesh(geometry, material);
-scene.add(torusKnot);
+const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+camera.position.z = 4;
 
 const light = new THREE.PointLight(0xffffff, 1, 100);
 light.position.set(5, 5, 5);
 scene.add(light);
 
-function animate() {
-  requestAnimationFrame(animate);
-  torusKnot.rotation.x += 0.01;
-  torusKnot.rotation.y += 0.01;
-  renderer.render(scene, camera);
-}
-animate();
-
-window.addEventListener('resize', () => {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-  renderer.setSize(width, height, false);
-});
+// Sphere parameters
+const sphereRadius = 1.5;
+const innerSphereRadius = sphereRadius * 0.5;
+// Add small inner sphere (invisible by default; enable for debugging by setting debugInnerSphere=true)
+const debugInnerSphere = false; // Set to true to see the inner sphere for debugging
+const innerSphereGeo = new THREE.SphereGeometry(innerSphereRadius, 32, 32);
+const innerSphereMat = new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: debugInnerSphere ? 0.08 : 0, transparent: true });
+const innerSphere = new THREE.Mesh(innerSphereGeo, innerSphereMat);
+scene.add(innerSphere);
+// To debug both spheres, set debugInnerSphere = true above
+const iconData = [
+  { src: 'icons/python.svg', name: 'Python' },
+  { src: 'icons/java.svg', name: 'Java' },
+  { src: 'icons/cpp.svg', name: 'C++' },
+  // File removed after refactor/rename. See skills-sphere.js
+  { src: 'icons/godot.svg', name: 'Godot' }
